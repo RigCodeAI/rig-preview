@@ -2,7 +2,6 @@
 set -euo pipefail
 
 REPO="RigCodeAI/rig-preview"
-TAG="apple-silicon-20260619-120816"
 TARGET="aarch64-apple-darwin"
 ARCHIVE="rig-preview-${TARGET}.tar.gz"
 
@@ -13,15 +12,15 @@ fi
 
 INSTALL_DIR="${RIG_INSTALL_DIR:-$HOME/.rig-preview}"
 LINK_DIR="${RIG_LINK_DIR:-$HOME/.local/bin}"
-URL="https://github.com/${REPO}/releases/download/${TAG}/${ARCHIVE}"
+URL="https://github.com/${REPO}/releases/latest/download/${ARCHIVE}"
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
 mkdir -p "$INSTALL_DIR" "$LINK_DIR"
 
-echo "Downloading Rig preview..."
-curl -fsSL "$URL" -o "$tmp/$ARCHIVE"
+echo "Downloading latest Rig preview..."
+curl -fL "$URL" -o "$tmp/$ARCHIVE"
 
 echo "Installing into $INSTALL_DIR..."
 tar -xzf "$tmp/$ARCHIVE" -C "$INSTALL_DIR" --strip-components=1
