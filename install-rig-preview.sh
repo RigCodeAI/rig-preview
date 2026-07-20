@@ -56,6 +56,9 @@ install -m 0644 "$tmp/unpacked/mlx.metallib" "$INSTALL_DIR/bin/mlx.metallib"
 
 ln -sf "$INSTALL_DIR/bin/rig" "$LINK_DIR/rig"
 ln -sf "$INSTALL_DIR/bin/rigd" "$LINK_DIR/rigd"
+# MLX resolves mlx.metallib relative to the path used to launch rigd. Since
+# rigd is exposed through LINK_DIR, expose the runtime asset there as well.
+ln -sf "$INSTALL_DIR/bin/mlx.metallib" "$LINK_DIR/mlx.metallib"
 
 if command -v xattr >/dev/null 2>&1; then
   xattr -dr com.apple.quarantine "$INSTALL_DIR" 2>/dev/null || true
